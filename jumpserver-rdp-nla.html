@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JumpServer RDP Bağlantılarında NLA ve Güvenlik Katmanı Farkları</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --paper: #fcfbf8;
+      --ink: #17191c;
+      --muted: #5c626b;
+      --border: #dfdcd4;
+      --brand: #155e75;
+      --code-bg: #ece9e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 40px auto 72px;
+      padding: 0 24px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    .meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: 1.18rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    p {
+      color: #2b3038;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin-bottom: 16px;
+      color: #2b3038;
+    }
+    li { margin-bottom: 8px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 12px 0 18px;
+    }
+    @media (max-width: 640px) {
+      article { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html#cozumler">← Tüm Çözümlere Dön</a>
+    <article>
+      <div class="meta">Uzak Erişim · JumpServer PAM · RDP / NLA</div>
+      <h1>JumpServer üzerinden hedef sunuculara RDP bağlantısında NLA, CredSSP ve güvenlik katmanı farkları</h1>
+
+      <h2>1. Problem Tanımı</h2>
+      <p>
+        Merkezi erişim geçidi (JumpServer) üzerinden Windows sunuculara RDP oturumu başlatılırken, aynı ağ segmentindeki bir sunucuya
+        NLA (Network Level Authentication) aktifken sorunsuz bağlantı kurulabilmesine rağmen diğer hedef sunucularda oturumun açılmaması
+        veya hedef sunucuda NLA kapatıldığında dahi bağlantının başarısız olması sık karşılaşılan bir durumdur.
+      </p>
+
+      <h2>2. Protokol ve Politika Katmanı Analizi</h2>
+      <p>
+        RDP el sıkışması birden fazla aşamadan oluşur ve NLA bu aşamalardan yalnızca biridir:
+      </p>
+      <ul>
+        <li><strong>TCP / Ağ Katmanı:</strong> JumpServer bileşeninin (Lion / Guacamole) hedef sunucunun <code>3389</code> portuna erişebilmesi ve Windows Firewall kurallarının kaynak IP'ye izin vermesi gerekir.</li>
+        <li><strong>Güvenlik Katmanı (<code>SecurityLayer</code>):</strong> RDP oturumu için <code>0</code> (RDP Security), <code>1</code> (Negotiate) veya <code>2</code> (TLS/SSL) değerlerinden hangisinin zorunlu tutulduğu sunucular arasında GPO veya yerel politika nedeniyle farklılık gösterebilir.</li>
+        <li><strong>NLA (<code>UserAuthentication</code>):</strong> Etkin olduğunda (<code>1</code>), uzak oturum grafik arayüzü oluşturulmadan önce CredSSP üzerinden kimlik doğrulaması tamamlanır. Eski işletim sistemleri, güncellenmemiş CredSSP yamaları veya etki alanı/yerel hesap izin eksiklikleri bu aşamada bağlantıyı düşürür.</li>
+      </ul>
+
+      <h2>3. Teşhis ve Çözüm Adımları</h2>
+      <ol>
+        <li>
+          <strong>Ağ ve Servis Erişimini Doğrulayın:</strong><br />
+          Hedef sunucuda Remote Desktop hizmetinin çalıştığını, TCP <code>3389</code> portunun dinlendiğini ve bağlanan hesabın <em>Remote Desktop Users</em> grubunda yer aldığını kontrol edin.
+        </li>
+      </ol>
+      <pre>Test-NetConnection -ComputerName &lt;HEDEF_SUNUCU_IP&gt; -Port 3389
+Get-Service TermService</pre>
+
+      <ol start="2">
+        <li>
+          <strong>Çalışan ve Hata Veren Sunucuların Kayıt Defteri Değerlerini Karşılaştırın:</strong><br />
+          Her iki sunucuda RDP-Tcp istasyon ayarlarını sorgulayarak politika farkını görün.
+        </li>
+      </ol>
+      <pre>Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" | Select-Object SecurityLayer, UserAuthentication, MinEncryptionLevel</pre>
+
+      <ol start="3">
+        <li>
+          <strong>GPO ve Sertifika Hatalarını İnceleyin:</strong><br />
+          Hedef sunucuda <code>Event Viewer &gt; Applications and Services Logs &gt; Microsoft &gt; Windows &gt; TerminalServices-RemoteConnectionManager</code> ve <code>System</code> (Schannel) günlüklerinde TLS veya kimlik doğrulama reddi olup olmadığını kontrol edin.
+        </li>
+        <li>
+          <strong>JumpServer Platform RDP Güvenlik Modunu Ayarlayın:</strong><br />
+          JumpServer yönetim panelinde <em>Assets &gt; Platform</em> altından ilgili Windows platformunun RDP güvenlik seçeneğini <code>Any</code> veya <code>Auto</code> olarak güncelleyin. NLA kapatıldıysa ve bağlantı hala kurulmuyorsa sorunun NLA'dan değil, kimlik bilgisi formatından (<code>DOMAIN\kullanici</code> vs <code>kullanici@domain</code>), hesap yetkisinden veya ara güvenlik duvarından kaynaklandığını doğrulayın.
+        </li>
+      </ol>
+
+      <h2>4. Doğrulama</h2>
+      <p>
+        JumpServer varlık kartı üzerinden <strong>Asset Test</strong> çalıştırarak erişim bileşeninin hedef sunucuyla bağlantı doğrulamasını kontrol edin ve ardından Web Terminal üzerinden RDP oturumunu açın.
+      </p>
+    </article>
+  </div>
+</body>
+</html>
