@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESXi Kayıp veya Bozuk .vmdk Descriptor Dosyasını Yeniden Oluşturma</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --paper: #fcfbf8;
+      --ink: #17191c;
+      --muted: #5c626b;
+      --border: #dfdcd4;
+      --brand: #155e75;
+      --code-bg: #ece9e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 40px auto 72px;
+      padding: 0 24px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    .meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: 1.18rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    p {
+      color: #2b3038;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin-bottom: 16px;
+      color: #2b3038;
+    }
+    li { margin-bottom: 8px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 12px 0 18px;
+    }
+    .warn-box {
+      background: #fdf6ec;
+      border-left: 3px solid #b45309;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 0.93rem;
+      color: #3d2c14;
+    }
+    @media (max-width: 640px) {
+      article { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html#cozumler">← Tüm Çözümlere Dön</a>
+    <article>
+      <div class="meta">Sanallaştırma · VMware ESXi · VMFS Datastore</div>
+      <h1>ESXi üzerinde kayıp veya bozuk .vmdk descriptor dosyasını yeniden oluşturma</h1>
+
+      <h2>1. Belirti ve Hata Senaryosu</h2>
+      <p>
+        VMware ESXi üzerinde çalışan bir sanal makine açılmak istendiğinde <code>File &lt;unspecified filename&gt; was not found</code> veya
+        <code>Cannot open the disk '/vmfs/volumes/.../vmname.vmdk' or one of the snapshot disks it depends on</code> hatası alınır.
+        Datastore dizini incelendiğinde gigabaytlarca yer kaplayan <code>vmname-flat.vmdk</code> dosyasının sağlam durduğu, ancak birkaç
+        kilobayt boyutundaki <code>vmname.vmdk</code> descriptor dosyasının eksik ya da içeriğinin bozulmuş olduğu görülür.
+      </p>
+
+      <h2>2. Mimari Arka Plan</h2>
+      <p>
+        VMFS üzerindeki kalın (thick) veya ince (thin) provizyonlanmış standart bir sanal disk iki ayrı dosyadan meydana gelir:
+      </p>
+      <ul>
+        <li><strong>Descriptor dosyası (<code>vmname.vmdk</code>):</strong> Diskin sanal geometrisini (Cylinder/Head/Sector), SCSI denetleyici tipini (<code>lsilogic</code>, <code>lsisas1068</code>, <code>pvscsi</code>), disk sürümünü ve veri dosyasının sektör boyutunu tanımlayan düz metin dosyasıdır.</li>
+        <li><strong>Extent veri dosyası (<code>vmname-flat.vmdk</code>):</strong> Konuk işletim sisteminin ham blok verilerini tutan asıl disk dosyasıdır.</li>
+      </ul>
+      <p>
+        Descriptor dosyası olmadığında ESXi hypervisor <code>-flat.vmdk</code> dosyasını tek başına geçerli bir sanal disk olarak tanımaz ve sanal makineye bağlayamaz.
+      </p>
+
+      <div class="warn-box">
+        <strong>Dikkat:</strong> İşleme başlamadan önce <code>-flat.vmdk</code> dosyasının üzerine yazacak herhangi bir komut çalıştırmayın ve mümkünse ilgili veri dosyasının yedeğini farklı bir datastore alanına alın. Snapshot zinciri (<code>-delta.vmdk</code> veya <code>-sesparse.vmdk</code>) varsa CID zinciri ayrıca eşleştirilmelidir.
+      </div>
+
+      <h2>3. Adım Adım Kurtarma Prosedürü</h2>
+      <ol>
+        <li>
+          <strong>ESXi Host Üzerinde SSH Erişimi Açıp Disk Boyutunu Tespit Edin:</strong><br />
+          İlgili sanal makinenin bulunduğu datastore dizinine geçerek <code>-flat.vmdk</code> dosyasının tam byte boyutunu öğrenin.
+        </li>
+      </ol>
+      <pre>cd /vmfs/volumes/&lt;DATASTORE_ADI&gt;/&lt;VM_KLASORU&gt;
+ls -la *-flat.vmdk</pre>
+
+      <ol start="2">
+        <li>
+          <strong>Sektör Sayısını Hesaplayın:</strong><br />
+          <code>ls -la</code> çıktısındaki tam byte boyutunu <code>512</code> değerine bölün. Örneğin <code>42949672960</code> byte (40 GB) boyutundaki bir disk için <code>42949672960 / 512 = 83886080</code> sektör elde edilir.
+        </li>
+        <li>
+          <strong>Sanal Makinenin SCSI Denetleyici Tipini Kontrol Edin:</strong><br />
+          Aynı klasördeki <code>.vmx</code> dosyasını okuyarak diskin hangi sanal denetleyiciye bağlı olduğunu doğrulayın (<code>scsi0.virtualDev</code>).
+        </li>
+      </ol>
+      <pre>grep -i "virtualDev" *.vmx</pre>
+
+      <ol start="4">
+        <li>
+          <strong>Geçici Descriptor Üretin ve Extent Eşleştirmesi Yapın:</strong><br />
+          <code>vmkfstools -c</code> ile aynı byte boyutunda geçici bir sanal disk oluşturun, üretilen boş <code>temp-flat.vmdk</code> dosyasını silin ve kalan <code>temp.vmdk</code> dosyasını orijinal disk adıyla yeniden adlandırın.
+        </li>
+      </ol>
+      <pre>vmkfstools -c &lt;BYTE_BOYUTU&gt; -d thin temp.vmdk
+rm -f temp-flat.vmdk
+mv temp.vmdk &lt;ORIJINAL_DISK_ADI&gt;.vmdk</pre>
+
+      <ol start="5">
+        <li>
+          <strong>Descriptor İçeriğini Düzenleyin:</strong><br />
+          <code>vi</code> ile <code>&lt;ORIJINAL_DISK_ADI&gt;.vmdk</code> dosyasını açın; <code>RW &lt;SEKTOR_SAYISI&gt; VMFS "temp-flat.vmdk"</code> satırındaki dosya adını <code>"&lt;ORIJINAL_DISK_ADI&gt;-flat.vmdk"</code> olarak güncelleyin. Eğer disk thin değilse <code>ddb.thinProvisioned = "1"</code> satırını kaldırın ve <code>ddb.adapterType</code> değerini <code>.vmx</code> çıktısıyla eşleştirin.
+        </li>
+      </ol>
+      <pre># Descriptor bütünlüğünü kontrol edin:
+vmkfstools -e &lt;ORIJINAL_DISK_ADI&gt;.vmdk
+# Beklenen çıktı: Disk chain is consistent.</pre>
+
+      <h2>4. Doğrulama</h2>
+      <p>
+        ESXi Web Client arayüzünde datastore tarayıcısını yenilediğinizde iki ayrı dosya yerine tek bir sanal disk simgesi görünmelidir. Sanal makineyi başlatıp konuk işletim sisteminin dosya sistemi bütünlüğünü kontrol edin.
+      </p>
+    </article>
+  </div>
+</body>
+</html>
