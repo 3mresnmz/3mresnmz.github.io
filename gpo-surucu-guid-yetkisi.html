@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group Policy ile Seçili Aygıt GUID'lerine Sürücü Kurulum İzni Verme</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --paper: #fcfbf8;
+      --ink: #17191c;
+      --muted: #5c626b;
+      --border: #dfdcd4;
+      --brand: #155e75;
+      --code-bg: #ece9e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 40px auto 72px;
+      padding: 0 24px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    .meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: 1.18rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    p {
+      color: #2b3038;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin-bottom: 16px;
+      color: #2b3038;
+    }
+    li { margin-bottom: 8px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 12px 0 18px;
+    }
+    @media (max-width: 640px) {
+      article { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html#cozumler">← Tüm Çözümlere Dön</a>
+    <article>
+      <div class="meta">Windows · Active Directory · Group Policy</div>
+      <h1>Aygıt Yöneticisini genel açmadan Group Policy ile seçili aygıt GUID'lerine sürücü kurulum izni verme</h1>
+
+      <h2>1. Güvenlik ve Operasyon Gereksinimi</h2>
+      <p>
+        Kurumsal ortamlarda kullanıcıların sahada kullandıkları özel bir donanım (örneğin seri dönüştürücü, ölçüm cihazı veya özel arayüz kartı)
+        için sürücü kurması gerektiğinde, kullanıcılara yerel yönetici yetkisi vermek veya Aygıt Yöneticisi üzerinden tüm donanım sınıflarına
+        kurulum izni açmak ciddi güvenlik ve kararlılık riskleri doğurur.
+      </p>
+      <p>
+        Yetkisiz sürücü kurulumu; çekirdek modunda (kernel-mode) çalışan hatalı sürücüler nedeniyle mavi ekran kesintilerine, onaylanmamış
+        depolama/ağ arayüzlerinin sisteme eklenmesine ve ayrıcalık yükseltme açıklarına zemin hazırlar.
+      </p>
+
+      <h2>2. Çözüm Mimarisi</h2>
+      <p>
+        Windows Group Policy altyapısı, bilgisayar bazlı politikalarla standart kullanıcıların yalnızca belirlenen <strong>Device Setup Class GUID</strong>
+        veya <strong>Device Instance / Hardware ID</strong> değerlerine sahip aygıtlar için sürücü kurmasına izin verir. Bu ilkeyi tüm etki alanına
+        uygulamak yerine <strong>Security Filtering</strong> ile yalnızca ilgili bilgisayar nesnesine hedeflemek en güvenli yöntemdir.
+      </p>
+
+      <h2>3. Uygulama Adımları</h2>
+      <ol>
+        <li>
+          <strong>İzin Verilecek Aygıtın Sınıf GUID Değerini Alın:</strong><br />
+          Aygıtın takılı olduğu bilgisayarda <code>devmgmt.msc</code> açın, ilgili aygıta sağ tıklayıp <em>Özellikler &gt; Ayrıntılar</em> sekmesinden
+          <strong>Sınıf Guid (Class Guid)</strong> değerini (örneğin <code>{4d36e978-e325-11ce-bfc1-08002be10318}</code>) veya PowerShell üzerinden sorgulayın.
+        </li>
+      </ol>
+      <pre>Get-PnpDevice | Where-Object {$_.FriendlyName -like "*USB*"} | Select-Object FriendlyName, Class, InstanceId</pre>
+
+      <ol start="2">
+        <li>
+          <strong>Hedeflenmiş Özel Bir GPO Oluşturun:</strong><br />
+          Group Policy Management Console (<code>gpmc.msc</code>) üzerinde yeni bir GPO oluşturun. <em>Security Filtering</em> bölümünden
+          <code>Authenticated Users</code> grubunu kaldırıp yalnızca yetki verilecek bilgisayar hesabını (veya ilgili bilgisayar grubunu) ekleyin.
+          (Not: Bilgisayar ilkesinin okunabilmesi için <em>Delegation</em> sekmesinde <code>Authenticated Users</code> veya <code>Domain Computers</code> için <em>Read</em> izninin kaldığından emin olun.)
+        </li>
+        <li>
+          <strong>Sürücü Kurulum İlkesini Yapılandırın:</strong><br />
+          GPO düzenleyicisinde aşağıdaki yolu izleyin:
+          <code>Computer Configuration &gt; Policies &gt; Administrative Templates &gt; System &gt; Driver Installation</code>
+          <br />
+          Burada <strong>Allow non-administrators to install drivers for these device setup classes</strong> ilkesini <em>Enabled</em> yapın ve <em>Show</em> butonuna basarak aldığınız Sınıf GUID değerini listeye ekleyin.
+        </li>
+        <li>
+          <strong>İstemcide Politikayı Güncelleyin ve Test Edin:</strong><br />
+          Hedef bilgisayarda komut istemini açıp politikayı zorla uygulayın.
+        </li>
+      </ol>
+      <pre>gpupdate /force
+gpresult /r /scope:computer</pre>
+
+      <h2>4. Doğrulama</h2>
+      <p>
+        Standart kullanıcı oturumuyla giriş yapıldığında, tanımlanan GUID sınıfındaki aygıtın sürücüsü yönetici parolası istenmeden kurulabilir;
+        ancak listede olmayan farklı bir donanım sınıfı için sürücü kurulumu engellenmeye devam eder.
+      </p>
+    </article>
+  </div>
+</body>
+</html>
