@@ -26,19 +26,43 @@
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a { color: var(--brand); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
+    /* Üst Okuma İlerleme Çizgisi */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      transition: width 0.08s linear;
+    }
+
+    /* Yapışkan Üst Gezinme */
     header {
-      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 251, 248, 0.9);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 28px;
+      padding: 17px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -68,12 +92,14 @@
     nav a {
       color: var(--muted);
       font-weight: 500;
+      transition: color 0.18s ease;
     }
     nav a:hover {
       color: var(--ink);
       text-decoration: none;
     }
 
+    /* Karşılama Ekranı */
     .welcome {
       background: var(--paper);
       border-bottom: 1px solid var(--border);
@@ -122,9 +148,12 @@
       font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid var(--brand);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-main:hover {
       background: #10495c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(21, 94, 117, 0.16);
       text-decoration: none;
     }
     .btn-ghost {
@@ -135,9 +164,11 @@
       font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .btn-ghost:hover {
       border-color: var(--ink);
+      transform: translateY(-2px);
       text-decoration: none;
     }
 
@@ -146,6 +177,11 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .welcome-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(23, 25, 28, 0.06);
     }
     .welcome-card-title {
       font-size: 0.78rem;
@@ -176,6 +212,17 @@
       color: var(--muted);
     }
 
+    /* Kayarak Giren Bloklar */
+    .slide-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .section {
       max-width: 1120px;
       margin: 0 auto;
@@ -203,12 +250,13 @@
       border-radius: 8px;
       padding: 24px 28px;
       margin-bottom: 14px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease;
       text-decoration: none !important;
     }
     .note-link-card:hover {
       border-color: var(--brand);
-      transform: translateY(-1px);
+      transform: translateX(6px);
+      box-shadow: 0 8px 20px rgba(23, 25, 28, 0.05);
     }
     .note-top {
       display: flex;
@@ -222,6 +270,7 @@
       font-size: 1.12rem;
       font-weight: 700;
       color: var(--ink);
+      transition: color 0.18s ease;
     }
     .note-link-card:hover .note-title {
       color: var(--brand);
@@ -293,6 +342,7 @@
       font-size: 0.92rem;
       font-family: inherit;
       color: var(--ink);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
     }
     input:focus, textarea:focus {
       outline: none;
@@ -309,8 +359,12 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease;
     }
-    .submit-btn:hover { background: #10495c; }
+    .submit-btn:hover {
+      background: #10495c;
+      transform: translateY(-1px);
+    }
     #status-text {
       margin-top: 10px;
       font-size: 0.85rem;
@@ -333,10 +387,21 @@
       .welcome-inner, .two-col { grid-template-columns: 1fr; }
       .welcome-inner { padding: 52px 22px 44px; }
       .tech-list strong { display: block; margin-bottom: 2px; }
+      .note-link-card:hover { transform: translateY(-2px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .slide-up { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
   <header>
     <div class="nav-wrap">
       <a class="logo" href="index.html"><span></span>Ali Emre Sönmez</a>
@@ -350,7 +415,7 @@
 
   <section class="welcome">
     <div class="welcome-inner">
-      <div>
+      <div class="slide-up visible">
         <div class="kicker">Sistem · Ağ · Altyapı</div>
         <h1>Altyapı ve sistem operasyonlarında teknik çözümler.</h1>
         <p>
@@ -362,7 +427,7 @@
         </div>
       </div>
 
-      <div class="welcome-card">
+      <div class="welcome-card slide-up visible">
         <div class="welcome-card-title">Çalışma Alanları</div>
         <ul class="focus-list">
           <li>Sistem &amp; Sanallaştırma <span>Sunucu / ESXi</span></li>
@@ -375,12 +440,12 @@
   </section>
 
   <section class="section" id="cozumler">
-    <div class="section-head">
+    <div class="section-head slide-up">
       <h2>Problemler ve Çözümler</h2>
       <p>Her kayıt ayrı sayfada kapsamlı kök neden analizi, yapılandırma parametreleri ve doğrulama adımlarıyla açılır.</p>
     </div>
 
-    <a class="note-link-card" href="vmdk-descriptor-kurtarma.html">
+    <a class="note-link-card slide-up" href="vmdk-descriptor-kurtarma.html">
       <div class="note-top">
         <span class="note-title">ESXi üzerinde kayıp veya bozuk .vmdk descriptor dosyasını yeniden oluşturma</span>
         <span class="note-cat">Sanallaştırma · ESXi →</span>
@@ -390,7 +455,7 @@
       </p>
     </a>
 
-    <a class="note-link-card" href="jumpserver-rdp-nla.html">
+    <a class="note-link-card slide-up" href="jumpserver-rdp-nla.html">
       <div class="note-top">
         <span class="note-title">JumpServer üzerinden hedef sunuculara RDP bağlantısında NLA, CredSSP ve güvenlik katmanı farkları</span>
         <span class="note-cat">Uzak Erişim · RDP →</span>
@@ -400,7 +465,7 @@
       </p>
     </a>
 
-    <a class="note-link-card" href="gpo-surucu-guid-yetkisi.html">
+    <a class="note-link-card slide-up" href="gpo-surucu-guid-yetkisi.html">
       <div class="note-top">
         <span class="note-title">Aygıt Yöneticisini genel açmadan Group Policy ile seçili aygıt GUID'lerine sürücü kurulum izni verme</span>
         <span class="note-cat">Windows · GPO →</span>
@@ -413,7 +478,7 @@
 
   <section class="section" id="hakkimda">
     <div class="two-col">
-      <div class="box">
+      <div class="box slide-up">
         <h3>Hakkımda</h3>
         <p>
           Kurumsal sistem yönetimi, sanallaştırma altyapıları, ağ erişim güvenliği ve sunucu/istemci operasyonları teknik sorunlar üzerine çalışıyorum.
@@ -421,12 +486,12 @@
         <ul class="tech-list">
           <li><strong>Sanallaştırma &amp; Depolama:</strong> VMware ESXi, VMFS datastore yönetimi, sanal disk kurtarma ve kaynak planlaması</li>
           <li><strong>Dizin &amp; Politika:</strong> Active Directory, Group Policy (GPO) sıkılaştırma, aygıt ve erişim yetkilendirme</li>
-          <li><strong>Uzak Erişim &amp; Güvenlik:</strong> JumpServer PAM, RDP/CredSSP/NLA yapılandırması, SSH ve bastion mimarileri</li>
+          <li><strong>Uzak Erişim &amp; Güvenlik:</strong> JumpServer PAM, RDP/CredSSP/NLA yapılandırması, JumpServer PAM, RDP/SSH merkezi erişim yönetimi</li>
           <li><strong>İzleme &amp; Ağ:</strong> Zabbix, Grafana, webhook tabanlı uyarı akışları, DNS ve TLS/HTTPS yönetimi</li>
         </ul>
       </div>
 
-      <div class="box" id="problem-birak">
+      <div class="box slide-up" id="problem-birak">
         <h3>Problem Bırak</h3>
         <form id="pForm" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="sendIssue(event)">
           <div class="field">
@@ -454,6 +519,25 @@
   </footer>
 
   <script>
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (progressBar) progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.slide-up:not(.visible)').forEach((el) => observer.observe(el));
+
     async function sendIssue(e) {
       const form = e.target;
       const st = document.getElementById('status-text');
