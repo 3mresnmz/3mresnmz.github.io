@@ -3,595 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ali Emre Sönmez | Systems, Virtualization &amp; Infrastructure</title>
+  <title>Ali Emre Sönmez | Sistem ve Ağ Altyapısı</title>
   <style>
     :root {
-      --bg: #0c0f14;
-      --surface: #131820;
-      --surface-alt: #181f2a;
-      --text: #e6ebf2;
-      --muted: #8f9bb0;
-      --line: #232b38;
-      --accent: #4ea8de;
-      --accent-soft: rgba(78, 168, 222, 0.12);
-      --code-bg: #090c10;
+      --bg: #f4f3ef;
+      --paper: #fcfbf8;
+      --ink: #17191c;
+      --muted: #5c626b;
+      --border: #dfdcd4;
+      --brand: #155e75;
+      --brand-ink: #ffffff;
+      --accent-warm: #b45309;
+      --code-bg: #ece9e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.68;
+      color: var(--ink);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--brand); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     code, pre {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     code {
-      font-size: 0.86em;
       background: var(--code-bg);
-      border: 1px solid var(--line);
-      padding: 1px 6px;
+      padding: 2px 6px;
       border-radius: 4px;
-      color: #9bd0f5;
+      font-size: 0.87em;
+      color: var(--ink);
     }
 
-    /* Üst Bant ve Menü */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 30;
+    /* Üst Gezinme */
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1220px;
+    .nav-wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 18px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      min-height: 62px;
+      gap: 24px;
       flex-wrap: wrap;
     }
-    .brand-group {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand-name {
-      font-size: 1.08rem;
+    .logo {
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text);
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
-    .brand-role {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .logo span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+      margin-right: 9px;
+      vertical-align: middle;
     }
-    .topnav {
+    nav {
       display: flex;
-      gap: 22px;
-      font-size: 0.9rem;
+      gap: 28px;
+      font-size: 0.92rem;
     }
-    .topnav a {
+    nav a {
       color: var(--muted);
       font-weight: 500;
-      padding: 6px 0;
     }
-    .topnav a:hover {
-      color: var(--text);
+    nav a:hover {
+      color: var(--ink);
       text-decoration: none;
     }
 
-    /* Üst Teknik Özet Şeridi */
-    .strip {
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--line);
+    /* Sade ve Şık Karşılama Ekranı */
+    .welcome {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
     }
-    .strip-inner {
-      max-width: 1220px;
+    .welcome-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 24px;
+      padding: 84px 28px 72px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .strip-item {
-      border-left: 2px solid var(--accent);
-      padding-left: 12px;
-    }
-    .strip-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .strip-val {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    /* Ana Dolu İki Sütunlu Yerleşim */
-    .main-grid {
-      max-width: 1220px;
-      margin: 32px auto 64px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 48px;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
     }
-    .section-header h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .f-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      padding: 5px 12px;
-      border-radius: 5px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .f-btn:hover { color: var(--text); border-color: #38465c; }
-    .f-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Vaka / Makale Kartları */
-    .article-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 24px 26px;
-      margin-bottom: 20px;
-    }
-    .article-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .kicker {
       font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .article-card h3 {
-      font-size: 1.22rem;
-      line-height: 1.35;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .article-card p {
-      color: #c7d0de;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-    .article-card p:last-child { margin-bottom: 0; }
-
-    .toggle-btn {
-      background: var(--surface-alt);
-      border: 1px solid #2d384a;
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 5px;
-      font-size: 0.84rem;
       font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 14px;
     }
-    .toggle-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .detail-box {
-      display: none;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .detail-box.open { display: block; }
-    .detail-box h4 {
-      font-size: 0.92rem;
+    .welcome h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
       font-weight: 700;
-      color: var(--accent);
-      margin: 12px 0 6px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 18px;
     }
-    .detail-box h4:first-child { margin-top: 0; }
-    .detail-box ol {
-      padding-left: 20px;
-      color: #c7d0de;
-      font-size: 0.93rem;
-    }
-    .detail-box li { margin-bottom: 6px; }
-
-    pre {
-      background: var(--code-bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 13px 15px;
-      margin-top: 10px;
-      overflow-x: auto;
-      font-size: 0.83rem;
-      line-height: 1.55;
-      color: #a8d5f7;
-    }
-
-    /* Sağ Sütun */
-    .sidebar-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    .sidebar-card h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      color: var(--text);
-    }
-    .sidebar-list {
-      list-style: none;
-    }
-    .sidebar-list li {
-      padding: 7px 0;
-      font-size: 0.88rem;
-      color: #c7d0de;
-      border-bottom: 1px solid rgba(35, 43, 56, 0.7);
-    }
-    .sidebar-list li:last-child { border-bottom: none; }
-    .sidebar-list .sub {
-      display: block;
-      font-size: 0.78rem;
+    .welcome p {
+      font-size: 1.04rem;
       color: var(--muted);
-      margin-top: 2px;
+      max-width: 52ch;
+      margin-bottom: 28px;
     }
-
-    .f-field { margin-bottom: 12px; }
-    .f-field label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .f-field input, .f-field textarea {
-      width: 100%;
-      background: var(--code-bg);
-      border: 1px solid #2a3444;
-      color: var(--text);
-      border-radius: 5px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      font-family: inherit;
-    }
-    .f-field input:focus, .f-field textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .f-field textarea { min-height: 92px; resize: vertical; }
-    .send-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #09111a;
-      border: none;
-      border-radius: 5px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .send-btn:hover { background: #64b6e8; }
-    #form-status {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: var(--accent);
-    }
-
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding: 20px 24px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .footer-inner {
-      max-width: 1220px;
-      margin: 0 auto;
+    .cta-row {
       display: flex;
-      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 12px;
+    }
+    .btn-main {
+      background: var(--brand);
+      color: var(--brand-ink);
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--brand);
+    }
+    .btn-main:hover {
+      background: #10495c;
+      text-decoration: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      text-decoration: none;
     }
 
-    @media (max-width: 960px) {
-      .main-grid { grid-template-columns: 1fr; }
-      .strip-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .strip-inner { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <a class="brand-name" href="#">Ali Emre Sönmez</a>
-        <span class="brand-role">System, Virtualization &amp; Infrastructure Operations</span>
-      </div>
-      <nav class="topnav">
-        <a href="#vakalar">Teknik Notlar</a>
-        <a href="#altyapi">Altyapı &amp; Hakkımda</a>
-        <a href="#problem-birak">Problem Bırak</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="strip">
-    <div class="strip-inner">
-      <div class="strip-item">
-        <div class="strip-label">Sanallaştırma</div>
-        <div class="strip-val">VMware ESXi &amp; Datastore</div>
-      </div>
-      <div class="strip-item">
-        <div class="strip-label">Dizin &amp; Politika</div>
-        <div class="strip-val">Active Directory &amp; GPO</div>
-      </div>
-      <div class="strip-item">
-        <div class="strip-label">Uzak Erişim</div>
-        <div class="strip-val">JumpServer PAM &amp; RDP</div>
-      </div>
-      <div class="strip-item">
-        <div class="strip-label">İzleme &amp; Ağ</div>
-        <div class="strip-val">Zabbix, Grafana &amp; DNS</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="main-grid">
-    <!-- Sol Sütun: Dolu Teknik Makaleler ve Altyapı/Hakkımda Bölümü -->
-    <main id="vakalar">
-      <div class="section-header">
-        <h2>Teknik Problemler ve Çözümler</h2>
-        <div class="filter-bar">
-          <button class="f-btn active" onclick="filterItems('all', this)">Tümü</button>
-          <button class="f-btn" onclick="filterItems('virt', this)">Sanallaştırma</button>
-          <button class="f-btn" onclick="filterItems('net', this)">Ağ &amp; RDP</button>
-          <button class="f-btn" onclick="filterItems('win', this)">Windows &amp; GPO</button>
-        </div>
-      </div>
-
-      <!-- 1 -->
-      <article class="article-card" data-cat="virt">
-        <div class="article-meta">
-          <span>Sanallaştırma · VMware ESXi</span>
-          <span>VMFS / Descriptor Kurtarma</span>
-        </div>
-        <h3>ESXi üzerinde kayıp veya bozuk .vmdk descriptor dosyasını yeniden oluşturma</h3>
-        <p>
-          VMFS datastore üzerinde sanal diskin veri bloğunu tutan <code>-flat.vmdk</code> dosyası mevcut olduğu halde descriptor
-          (<code>.vmdk</code>) dosyası silinmiş veya bozulmuşsa sanal makine güç alamaz ve datastore üzerinde disk tanımı hatalı görünür.
-          Veri diski sağlam kaldığı sürece <code>-flat.vmdk</code> byte boyutundan tam sektör sayısı hesaplanıp uygun descriptor dosyası
-          yeniden oluşturularak sanal makine veri kaybı olmadan açılabilir.
-        </p>
-        <p>
-          Bu durum genellikle hatalı temizlik işlemlerinde, kesinti/kilitlenmelerde veya manuel dosya taşıma hatalarında ortaya çıkar.
-          Doğrudan <code>-flat.vmdk</code> dosyasına müdahale etmek yerine doğru geometri ve SCSI denetleyici tanımıyla yeni bir
-          descriptor dosyası üretmek en güvenli yaklaşımdır.
-        </p>
-        <button class="toggle-btn" onclick="toggleBox('b1', this)">Çözüm adımlarını ve komutları aç</button>
-        <div class="detail-box" id="b1">
-          <h4>Uygulama Adımları</h4>
-          <ol>
-            <li>ESXi host üzerinde SSH ile ilgili datastore dizinine geçip <code>-flat.vmdk</code> dosyasının tam byte boyutunu öğren.</li>
-            <li>Byte değerini <code>512</code>'ye bölerek disk sektör sayısını hesapla ve aynı yapıdaki bir descriptor dosyasındaki <code>RW</code> satırını bu değerle güncelle.</li>
-            <li>Descriptor içindeki extent dosya adının mevcut <code>-flat.vmdk</code> adıyla birebir uyuştuğunu doğrula ve sanal makineye diski bağlayıp boot testini yap.</li>
-          </ol>
-          <pre>cd /vmfs/volumes/&lt;datastore&gt;/&lt;vm_klasoru&gt;
-ls -lh *-flat.vmdk
-vmkfstools -e &lt;disk_adi&gt;.vmdk</pre>
-        </div>
-      </article>
-
-      <!-- 2 -->
-      <article class="article-card" data-cat="net">
-        <div class="article-meta">
-          <span>Uzak Erişim · JumpServer / RDP</span>
-          <span>NLA, CredSSP &amp; Port Kontrolü</span>
-        </div>
-        <h3>JumpServer üzerinden hedef Windows sunuculara RDP bağlantısında NLA ve politika farklılıkları</h3>
-        <p>
-          Merkezi erişim katmanı üzerinden hedef Windows sunuculara bağlanırken, bir sunucuya NLA (Network Level Authentication) ile
-          sorunsuz girilirken diğer sunucularda oturumun başarısız olması veya hedef sunucuda NLA gevşetildiğinde dahi bağlantının
-          kurulamaması sık karşılaşılan bir senaryodur. Sorunun tek bir ayara indirgenmesi çoğu zaman yanlış yönlendirir.
-        </p>
-        <p>
-          NLA yalnızca kimlik doğrulamanın oturum penceresi açılmadan önce yapılmasını sağlar. Hedef sunucuda TCP <code>3389</code>
-          dinlemiyorsa, güvenlik duvarı veya ağ ACL engeli varsa, sunucunun RDP güvenlik modu/TLS beklentisi farklıysa ya da bağlanan
-          hesap uzak masaüstü erişimine yetkili değilse bağlantı düşer.
-        </p>
-        <button class="toggle-btn" onclick="toggleBox('b2', this)">Çözüm adımlarını ve komutları aç</button>
-        <div class="detail-box" id="b2">
-          <h4>Uygulama Adımları</h4>
-          <ol>
-            <li>Hedef sunucuda TCP <code>3389</code> dinleme durumunu, yerel/ağ güvenlik duvarını ve hesabın RDP oturum açma yetkisini kontrol et.</li>
-            <li>Sorunsuz bağlanılan sunucu ile hata veren sunucunun RDP güvenlik politikalarını ve Event Viewer loglarını karşılaştır.</li>
-            <li>JumpServer platform/varlık RDP güvenlik modunu ortama uygun ayara getirip Asset Test ile oturum kurulumunu doğrula.</li>
-          </ol>
-          <pre>Test-NetConnection -ComputerName &lt;hedef_ip&gt; -Port 3389
-Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" | Select-Object SecurityLayer, UserAuthentication</pre>
-        </div>
-      </article>
-
-      <!-- 3 -->
-      <article class="article-card" data-cat="win">
-        <div class="article-meta">
-          <span>Windows · Credential Guard</span>
-          <span>VBS / LSA &amp; Kimlik Akışı</span>
-        </div>
-        <h3>Credential Guard aktif sistemlerde RDP kimlik önbellekleme ve oturum aktarımı sorunları</h3>
-        <p>
-          Credential Guard etkinleştirilmiş Windows istemci ve sunucularda, alışılmış şekilde kullanılan kayıtlı RDP kimlik bilgileri veya
-          bazı otomatik kimlik aktarımları güvenlik izolasyonu nedeniyle çalışmayabilir. Bu durum bir arızadan ziyade hipervizör
-          tabanlı kimlik korumasının çalışma biçiminden kaynaklanır.
-        </p>
-        <p>
-          Kimlik bilgilerini korumasız hale getirmek yerine, ortamdaki kimlik doğrulama akışını ve kapsamı doğru kurgulamak gerekir.
-          Özellikle merkezi yönetim ve sunucu erişimlerinde güvenlik politikalarını rastgele gevşetmek saldırı yüzeyini genişletir.
-        </p>
-        <button class="toggle-btn" onclick="toggleBox('b3', this)">Çözüm adımlarını ve komutları aç</button>
-        <div class="detail-box" id="b3">
-          <h4>Uygulama Adımları</h4>
-          <ol>
-            <li>İlgili makinede Credential Guard çalışma durumunu ve kimlik doğrulama akışını kontrol et.</li>
-            <li>Güvenlik izolasyonunu genel olarak devre dışı bırakmak yerine uyumlu bağlantı yöntemlerini ve gerekirse sınırlı OU kapsamını değerlendir.</li>
-            <li>Yapılan değişiklik sonrası RDP oturumunu ve olay günlüklerini kontrol ederek doğrulama sağla.</li>
-          </ol>
-          <pre>Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | Select-Object SecurityServicesRunning</pre>
-        </div>
-      </article>
-
-      <!-- 4 -->
-      <article class="article-card" data-cat="win">
-        <div class="article-meta">
-          <span>Windows &amp; Active Directory · GPO</span>
-          <span>Driver Installation &amp; GUID</span>
-        </div>
-        <h3>Aygıt Yöneticisini genel açmadan belirli aygıt GUID'lerine sürücü kurulum izni verme</h3>
-        <p>
-          Kurumsal istemcilerde kullanıcıların yalnızca belirli bir donanım için sürücü yüklemesi gerektiğinde, tüm kullanıcılara geniş
-          yetki vermek veya Aygıt Yöneticisi'ni kontrolsüz şekilde açmak hem güvenlik açığı yaratır hem de hatalı sürücü kurulumları
-          nedeniyle sistem kararlılığını bozabilir.
-        </p>
-        <p>
-          Bunun yerine yalnızca ilgili bilgisayar veya kullanıcı grubuna hedeflenmiş ayrı bir Group Policy oluşturup belirli donanım
-          sınıfı / aygıt GUID değerlerine izin vermek kontrollü ve denetlenebilir bir çözüm sağlar.
-        </p>
-        <button class="toggle-btn" onclick="toggleBox('b4', this)">Çözüm adımlarını ve komutları aç</button>
-        <div class="detail-box" id="b4">
-          <h4>Uygulama Adımları</h4>
-          <ol>
-            <li>İzin verilecek aygıtın Aygıt Yöneticisi üzerinden ilgili GUID / donanım kimliğini al.</li>
-            <li>Yalnızca hedef gruba uygulanan (Security Filtering) ayrı bir GPO oluştur ve sürücü kurulum ilkesini yapılandır.</li>
-            <li>İstemci tarafında <code>gpupdate /force</code> çalıştırarak politikanın işlendiğini doğrula.</li>
-          </ol>
-          <pre>gpupdate /force
-gpresult /r</pre>
-        </div>
-      </article>
-
-      <!-- Hakkımda & Altyapı Bölümü -->
-      <section class="article-card" id="altyapi">
-        <div class="article-meta">
-          <span>Hakkımda &amp; Altyapı</span>
-          <span>IT Operations</span>
-        </div>
-        <h3>Ali Emre Sönmez — Sistem, Sanallaştırma ve Ağ Çalışmaları</h3>
-        <p>
-          Sistem yönetimi, sanallaştırma, ağ erişimi, merkezi izleme ve kurumsal istemci/sunucu sorun giderme alanlarında çalışan
-          bir IT çalışanıyım. Altyapı kurulumları, erişim ve izleme sistemleri, Windows politika yönetimi ile sahada karşılaşılan
-          teknik arızaların teşhisi ve kalıcı çözümü üzerine çalışıyorum.
-        </p>
-        <p>
-          Bu sayfadaki notlar; üretim ve laboratuvar ortamlarında karşılaşılan gerçek durumların, denenen adımların ve çalışan
-          çözümlerin düzenli bir kaydı olarak tutulmaktadır.
-        </p>
-      </section>
-    </main>
-
-    <!-- Sağ Sütun: Dolu Kenar Çubuğu -->
-    <aside>
-      <div class="sidebar-card">
-        <h3>Son Vaka Notları</h3>
-        <ul class="sidebar-list">
-          <li>
-            <a href="#vakalar" onclick="openCase('b1')">ESXi .vmdk descriptor yeniden oluşturma</a>
-            <span class="sub">VMware ESXi · Datastore Kurtarma</span>
-          </li>
-          <li>
-            <a href="#vakalar" onclick="openCase('b2')">JumpServer RDP ve NLA farkları</a>
-            <span class="sub">Uzak Erişim · TCP 3389 &amp; Politika</span>
-          </li>
-          <li>
-            <a href="#vakalar" onclick="openCase('b3')">Credential Guard ve RDP kimlik akışı</a>
-            <span class="sub">Windows Güvenlik · VBS / LSA</span>
-          </li>
-          <li>
-            <a href="#vakalar" onclick="openCase('b4')">GPO ile seçili GUID sürücü izni</a>
-            <span class="sub">Active Directory · Sürücü İlkesi</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="sidebar-card">
-        <h3>Altyapı &amp; Operasyon Başlıkları</h3>
-        <ul class="sidebar-list">
-          <li>
-            Sanallaştırma ve Depolama
-            <span class="sub">ESXi host, sanal disk ve datastore yönetimi</span>
-          </li>
-          <li>
-            Dizin ve Politika Yönetimi
-            <span class="sub">Active Directory, GPO ve istemci sıkılaştırma</span>
-          </li>
-          <li>
-            Erişim, Ağ ve İzleme
-            <span class="sub">JumpServer, RDP/SSH, Zabbix, Grafana ve DNS</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="sidebar-card" id="problem-birak">
-        <h3>Çözemediğin Problemi Bırak</h3>
-        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
-          Karşılaştığın teknik hatayı, ortam bilgisini ve denediğin adımları yaz.
-        </p>
-        <!-- Formspree kullanmak için FORM_ID alanını kendi form kodunla değiştir -->
-        <form id="problemForm" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="submitForm(event)">
-          <div class="f-field">
-            <label for="p-name">İsim</label>
-            <input id="p-name" name="name" type="text" required />
-          </div>
-          <div class="f-field">
-            <label for="p-mail">E-posta (isteğe bağlı)</label>
-            <input id="p-mail" name="email" type="email" />
-          </div>
-          <div class="f-field">
-            <label for="p-detail
+    .welcome-card {
+      background: var(--bg);
+      border:
