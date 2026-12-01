@@ -6,88 +6,267 @@
   <title>Ali Emre Sönmez | IT Notları ve Problem Çözümleri</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --text: #f9fafb;
-      --muted: #9ca3af;
+      --bg: #0c111d;
+      --surface: #131b2e;
+      --surface-2: #19243d;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --border: #24324d;
       --accent: #38bdf8;
-      --border: #1f2937;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #22c55e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 40px 20px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    header {
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Üst Menü */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 17, 29, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+    .nav-btn.active {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Ana Konteyner */
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     h1 {
-      font-size: 2rem;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
-    .subtitle {
+    .hero p {
       color: var(--muted);
-      font-size: 1rem;
+      max-width: 72ch;
     }
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #07111e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Sayfa Bölümleri */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-head h2 { font-size: 1.3rem; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
-      margin-bottom: 32px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 20px;
     }
-    .card h2 {
-      font-size: 1.1rem;
+    .card-meta {
+      font-size: 0.78rem;
       color: var(--accent);
-      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
     }
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .section-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-    .section-box h2 {
-      font-size: 1.2rem;
+      font-size: 0.94rem;
       margin-bottom: 10px;
     }
-    .section-box p {
-      color: var(--muted);
-      margin-bottom: 10px;
+    .card p:last-child { margin-bottom: 0; }
+    .label-inline {
+      color: var(--text);
+      font-weight: 600;
     }
     code {
-      background: #0b1120;
+      background: var(--bg);
+      border: 1px solid var(--border);
       color: #7dd3fc;
       padding: 2px 6px;
       border-radius: 5px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 0.9em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
     }
+
+    /* Form Alanı */
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 720px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
     footer {
       border-top: 1px solid var(--border);
+      margin-top: 48px;
       padding-top: 20px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -96,37 +275,200 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Ali Emre Sönmez</h1>
-      <p class="subtitle">IT kurulum notları, sistem yönetimi tecrübeleri ve karşılaşılan teknik sorunların çözümleri</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>aliemresonmez.com</span>
+      </div>
+      <nav aria-label="Ana menü">
+        <button class="nav-btn active" data-view="problemler" onclick="showView('problemler')">Problemler &amp; Çözümler</button>
+        <button class="nav-btn" data-view="hakkimda" onclick="showView('hakkimda')">Hakkımda</button>
+        <button class="nav-btn" data-view="sor-coz" onclick="showView('sor-coz')">Problem Gönder</button>
+      </nav>
+    </div>
+  </header>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Sistem &amp; Sunucu</h2>
-        <p>Sunucu yapılandırma, sanallaştırma, izleme ve hizmet yönetimi notları.</p>
-      </div>
-      <div class="card">
-        <h2>Ağ &amp; Erişim</h2>
-        <p>DNS, uzak bağlantı, güvenlik duvarı ve ağ sorunlarına yönelik pratik çözümler.</p>
-      </div>
-      <div class="card">
-        <h2>İstemci &amp; Uygulamalar</h2>
-        <p>Kurulum adımları, istemci hataları ve sahada karşılaşılan sorunların giderilmesi.</p>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">IT KNOWLEDGE BASE &amp; FIELD NOTES</span>
+      <h1>Ali Emre Sönmez</h1>
+      <p>
+        Sistem, ağ ve istemci yönetiminde karşılaştığım gerçek sorunların notları ve adım adım çözümleri.
+        Hem ileride hızlıca dönüp bakabileceğim kişisel bilgi bankası hem de çözemediğin bir problem olduğunda bana bırakabileceğin alan.
+      </p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="showView('problemler')">Çözümlere Göz At</button>
+        <button class="btn" onclick="showView('sor-coz')">Çözemediğin Problemi Yaz</button>
       </div>
     </section>
 
-    <section class="section-box">
-      <h2>Son Notlar ve Problem Çözümleri</h2>
-      <p>Bu alan zamanla karşılaştığım gerçek IT sorunları, hata nedenleri ve adım adım çözüm rehberleriyle güncellenecek.</p>
-      <p>Yeni bir rehber veya hata çözümü eklemek için <code>index.html</code> dosyasını düzenleyebilir ya da yeni sayfa dosyaları ekleyebilirsin.</p>
+    <!-- 1. PROBLEMLER VE ÇÖZÜMLER -->
+    <section id="view-problemler" class="view active">
+      <div class="section-head">
+        <h2>Problemler ve Çözümler</h2>
+      </div>
+
+      <div class="filters">
+        <button class="chip active" onclick="filterPosts('all', this)">Tümü</button>
+        <button class="chip" onclick="filterPosts('sunucu-ag', this)">Sunucu &amp; Ağ</button>
+        <button class="chip" onclick="filterPosts('istemci-uygulama', this)">İstemci &amp; Uygulama</button>
+        <button class="chip" onclick="filterPosts('yazici-cihaz', this)">Yazıcı &amp; Cihaz</button>
+      </div>
+
+      <div class="grid" id="posts-grid">
+        <article class="card" data-cat="sunucu-ag">
+          <div class="card-meta">SUNUCU &amp; AĞ • RDP / NLA</div>
+          <h3>JumpServer Üzerinden Bazı Sunuculara RDP Bağlantısının Düşmesi</h3>
+          <p><span class="label-inline">Sorun:</span> Bir sunucuya NLA ayarıyla bağlanılırken diğer hedef sunucularda RDP oturumu başarısız oluyor.</p>
+          <p><span class="label-inline">Çözüm:</span> Hedef sunucuda TCP <code>3389</code> dinleme ve Remote Desktop erişim yetkisini doğrula, güvenlik politikası farklarını kontrol et ve JumpServer platform RDP güvenlik modunu test et.</p>
+        </article>
+
+        <article class="card" data-cat="istemci-uygulama">
+          <div class="card-meta">İSTEMCİ &amp; UYGULAMA • SOLIDWORKS PDM</div>
+          <h3>İstemci Kurulumu Sonrası Kasada Arama Sonuçlarının Gelmemesi</h3>
+          <p><span class="label-inline">Sorun:</span> PDM istemcisi yeniden kurulduktan sonra arama kutusuna kod yazıldığında sonuç dönmüyor.</p>
+          <p><span class="label-inline">Çözüm:</span> Arama kartındaki aktif filtreleri sıfırla, sunucu tarafındaki arama/indeksleme ve veritabanı bağlantısını kontrol et, klasör okuma yetkilerini ve yerel kasa görünümünü yenile.</p>
+        </article>
+
+        <article class="card" data-cat="yazici-cihaz">
+          <div class="card-meta">YAZICI &amp; CİHAZ • SMTP / TLS</div>
+          <h3>Kurumsal Yazıcıda Tarama / SMTP Hatası</h3>
+          <p><span class="label-inline">Sorun:</span> Dün çalışan tarama/gönderim işlemi ertesi gün kimlik doğrulama veya bağlantı hatası veriyor.</p>
+          <p><span class="label-inline">Çözüm:</span> Cihazın tarih, saat ve saat dilimi ayarlarını güncel zamanla eşitle; sertifika/TLS doğrulamasının bozulmasını engelle.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. HAKKIMDA -->
+    <section id="view-hakkimda" class="view">
+      <div class="section-head">
+        <h2>Hakkımda ve Yaptığım İşler</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-meta">PROFIL</div>
+          <h3>Ali Emre Sönmez</h3>
+          <p>
+            Konya'da bilgi teknolojileri alanında çalışan, sistem yönetimi, ağ altyapısı, sanallaştırma ve teknik sorun giderme konularında pratik çözümler üreten bir IT uzmanı.
+          </p>
+          <p>
+            Aynı zamanda açıköğretim lisans eğitimine devam ediyor ve ağ temelleri üzerine kendimi geliştiriyorum.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">ÇALIŞMA ALANLARI</div>
+          <h3>Nelerle Uğraşıyorum?</h3>
+          <p><span class="label-inline">Sistem &amp; Sanallaştırma:</span> ESXi laboratuvar ortamları, Windows Server, GPO ve merkezi erişim yönetimi.</p>
+          <p><span class="label-inline">İzleme &amp; Ağ:</span> Zabbix / Grafana izleme kurguları, SSH/RDP erişimleri ve DNS/HTTPS yapılandırmaları.</p>
+          <p><span class="label-inline">Saha &amp; İstemci:</span> Kurumsal istemci/yazıcı arızaları, mühendislik yazılımları ve adım adım hata analizi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM GÖNDER -->
+    <section id="view-sor-coz" class="view">
+      <div class="section-head">
+        <h2>Çözemediğin Problemi Bırak</h2>
+      </div>
+      <div class="form-box">
+        <p style="color: var(--muted); margin-bottom: 18px;">
+          Karşılaştığın hatayı, aldığın mesajı ve denediğin adımları yaz. Bana ulaştığında çözümünü biliyorsam yanıtlayıp uygun görürsem bu siteye not olarak ekleyebilirim.
+        </p>
+
+        <!-- Formspree kullanmak istersen action adresindeki FORM_ID kısmını kendi kodunla değiştir -->
+        <form id="problem-form" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="handleSubmit(event)">
+          <div class="field">
+            <label for="sender-name">Adın veya Takma Adın</label>
+            <input id="sender-name" name="name" type="text" placeholder="Örn: Ahmet" required />
+          </div>
+
+          <div class="field">
+            <label for="sender-contact">Dönüş Yapabileceğim İletişim (İsteğe bağlı)</label>
+            <input id="sender-contact" name="contact" type="text" placeholder="E-posta veya kullanıcı adı" />
+          </div>
+
+          <div class="field">
+            <label for="problem-category">Kategori</label>
+            <select id="problem-category" name="category">
+              <option value="Sistem ve Sunucu">Sistem ve Sunucu</option>
+              <option value="Ağ ve Uzak Erişim">Ağ ve Uzak Erişim</option>
+              <option value="İstemci ve Yazılım">İstemci ve Yazılım</option>
+              <option value="Donanım ve Yazıcı">Donanım ve Yazıcı</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="problem-detail">Problem ve Hata Detayı</label>
+            <textarea id="problem-detail" name="message" placeholder="Hangi ortamda/cihazda oluyor, tam hata nedir, ne denedin?" required></textarea>
+            <div class="hint">
+              Formun doğrudan sana düşmesi için <code>formspree.io</code> üzerinden ücretsiz form açıp <code>FORM_ID</code> alanını güncellemen yeterli.
+            </div>
+          </div>
+
+          <button class="btn primary" type="submit">Problemi Gönder</button>
+          <div class="status-msg" id="form-status"></div>
+        </form>
+      </div>
     </section>
 
     <footer>
       <span>aliemresonmez.com</span>
-      <span>IT Notları &amp; Bilgi Bankası</span>
+      <span>Kişisel IT Notları &amp; Problem Bankası</span>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterPosts(cat, el) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+
+      document.querySelectorAll('#posts-grid .card').forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
+    async function handleSubmit(e) {
+      const form = e.target;
+      const statusEl = document.getElementById('form-status');
+
+      if (form.action.includes('FORM_ID')) {
+        e.preventDefault();
+        statusEl.textContent = 'Form taslağı hazır: Canlı gönderim almak için Formspree form ID (FORM_ID) bilgisini eklemen gerekiyor.';
+        return;
+      }
+
+      e.preventDefault();
+      statusEl.textContent = 'Gönderiliyor...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          statusEl.textContent = 'Problemin kaydedildi, incelendiğinde dönüş yapılacak.';
+        } else {
+          statusEl.textContent = 'Gönderim sırasında bir sorun oluştu; form ayarını kontrol et.';
+        }
+      } catch {
+        statusEl.textContent = 'Bağlantı kurulamadı; daha sonra tekrar dene.';
+      }
+    }
+  </script>
 </body>
 </html>
