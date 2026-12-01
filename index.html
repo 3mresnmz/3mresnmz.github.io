@@ -214,4 +214,160 @@
     }
 
     footer {
-      padding: 28px
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="site-title" href="index.html">aliemresonmez.com</a>
+      <nav class="nav-links">
+        <a href="#problemler">Problemler &amp; Çözümler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#problem-birak">Problem Bırak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Karşılama Ekranı -->
+    <section class="hero">
+      <div class="eyebrow">Sistem Yönetimi • Ağ • Saha Notları</div>
+      <h1>Karşılaşılan teknik sorunların açık ve kalıcı çözümleri.</h1>
+      <p>
+        Bu site; günlük sistem ve ağ operasyonlarında karşılaştığım problemleri, nedenlerini ve çözüm adımlarını
+        düzenli şekilde kaydettiğim kişisel bilgi bankamdır. İleride aynı durumla yeniden karşılaştığımda sıfırdan
+        araştırmak yerine doğrudan buradaki notlara dönmek, başkalarının da benzer sorunlarda vakit kaybetmemesini sağlamak için hazırlandı.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" href="#problemler">Problemleri İncele</a>
+        <a class="btn-secondary" href="#problem-birak">Çözemediğin Problemi Yaz</a>
+      </div>
+    </section>
+
+    <!-- Problemler ve Çözümler (Başlık Listesi -> Yeni Sayfaya Gider) -->
+    <section id="problemler">
+      <div class="section-label">Arşiv</div>
+      <h2>Problemler ve Çözümler</h2>
+
+      <ul class="post-list">
+        <li class="post-item">
+          <a class="post-link" href="cozum-jumpserver-rdp-nla.html">
+            <span class="post-title">JumpServer Üzerinden Hedef Sunuculara RDP Bağlantısında NLA Farklılıkları</span>
+            <span class="post-meta">Ağ &amp; Uzak Erişim →</span>
+          </a>
+          <p class="post-summary">
+            Bir sunucuya NLA ayarıyla sorunsuz bağlanılırken diğer hedef sunucularda oturumun açılmaması durumunun politika, güvenlik modu ve bağlantı katmanındaki incelemeleri.
+          </p>
+        </li>
+
+        <li class="post-item">
+          <a class="post-link" href="cozum-gpo-surucu-yetkisi.html">
+            <span class="post-title">Aygıt Yöneticisini Geniş Açmadan Belirli Kullanıcı ve Aygıtlara Sürücü Yetkisi Verme</span>
+            <span class="post-meta">Windows &amp; GPO →</span>
+          </a>
+          <p class="post-summary">
+            Tüm kullanıcılara tam yetki vermeden, Group Policy ve hedefleme üzerinden yalnızca gereken kullanıcı ve aygıt grubuna kontrollü sürücü kurulum izni sağlama yöntemi.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Hakkımda -->
+    <section id="hakkimda">
+      <div class="section-label">Hakkımda</div>
+      <h2>Ali Emre Sönmez</h2>
+      <div class="about-text">
+        <p>
+          <strong>Ben kimim ve ne yapıyorum?</strong> Bilgi teknolojileri alanında çalışan, sistem yönetimi, ağ altyapısı,
+          sanallaştırma ve teknik sorun giderme süreçleriyle ilgilenen bir IT uzmanıyım. Aynı zamanda açıköğretim lisans
+          eğitimime devam ediyor ve ağ temelleri üzerine çalışmalarımı sürdürüyorum.
+        </p>
+        <p>
+          <strong>Hangi alanlarda çalışıyorum?</strong> Sanallaştırma ortamları, merkezi erişim yönetimi, izleme sistemleri,
+          Windows sunucu ve istemci politikaları, ağ erişim kontrolleri ile kurumsal cihazlarda karşılaşılan yazılımsal ve
+          yapılandırma kaynaklı arızaların kök neden analizini yapıyorum.
+        </p>
+      </div>
+    </section>
+
+    <!-- Çözülemeyen Problemler İçin Bırakma Alanı -->
+    <section id="problem-birak">
+      <div class="section-label">İletişim &amp; Katkı</div>
+      <h2>Çözümünü Bulamadığın Problemi Bırak</h2>
+      <div class="submit-box">
+        <p>
+          Üzerinde çalıştığın ancak çözemediğin bir teknik problem varsa detaylarını buradan bırakabilirsin. Hata mesajını,
+          ortamı ve denediğin adımları yaz; inceleyip çözümünü biliyorsam sana dönüş yapayım veya uygun görürsem bu sayfaya
+          yeni bir not olarak ekleyeyim.
+        </p>
+
+        <!-- Formspree kullanmak için FORM_ID alanını kendi form kodunla değiştir -->
+        <form id="problemForm" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="submitProblem(event)">
+          <div class="field">
+            <label for="name">Adın veya Takma Adın</label>
+            <input id="name" name="name" type="text" required placeholder="Örn: Emre" />
+          </div>
+
+          <div class="field">
+            <label for="contact">Dönüş İçin İletişim (İsteğe bağlı)</label>
+            <input id="contact" name="contact" type="text" placeholder="E-posta adresi veya iletişim bilgisi" />
+          </div>
+
+          <div class="field">
+            <label for="message">Problem Açıklaması</label>
+            <textarea id="message" name="message" required placeholder="Karşılaştığın problem nedir, hangi sistemde oluyor ve şu ana kadar neleri denedin?"></textarea>
+            <div class="note">Not: Mesajların doğrudan sana düşmesi için Formspree form kimliğini (FORM_ID) tanımlaman gerekir.</div>
+          </div>
+
+          <button class="btn-primary" type="submit">Problemi Gönder</button>
+          <div id="status-msg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>aliemresonmez.com</span>
+    <span>Kişisel IT Notları ve Problem Bankası</span>
+  </footer>
+
+  <script>
+    async function submitProblem(e) {
+      const form = e.target;
+      const status = document.getElementById('status-msg');
+
+      if (form.action.includes('FORM_ID')) {
+        e.preventDefault();
+        status.textContent = 'Form arayüzü hazır. Gönderimlerin sana ulaşması için form action adresindeki FORM_ID alanını kendi Formspree kodunla güncelle.';
+        return;
+      }
+
+      e.preventDefault();
+      status.textContent = 'Gönderiliyor...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          status.textContent = 'Problemin iletildi. İnceledikten sonra dönüş yapacağım.';
+        } else {
+          status.textContent = 'Gönderim sırasında bir hata oluştu; form ayarını kontrol et.';
+        }
+      } catch {
+        status.textContent = 'Bağlantı sağlanamadı; lütfen daha sonra tekrar dene.';
+      }
+    }
+  </script>
+</body>
+</html>
