@@ -42,7 +42,6 @@
       color: var(--ink);
     }
 
-    /* Üst Gezinme */
     header {
       background: var(--paper);
       border-bottom: 1px solid var(--border);
@@ -86,7 +85,6 @@
       text-decoration: none;
     }
 
-    /* Sade ve Şık Karşılama Ekranı */
     .welcome {
       background: var(--paper);
       border-bottom: 1px solid var(--border);
@@ -156,4 +154,369 @@
 
     .welcome-card {
       background: var(--bg);
-      border:
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .welcome-card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .focus-list {
+      list-style: none;
+    }
+    .focus-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .focus-list li:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+    .focus-list span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .note-row {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 14px;
+    }
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .note-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+    }
+    .note-title:hover { color: var(--brand); }
+    .note-cat {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .note-detail {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .note-detail.open { display: block; }
+    .note-detail p { margin-bottom: 10px; color: #2b3038; }
+    .note-detail ol { padding-left: 20px; color: #2b3038; margin-bottom: 12px; }
+    .note-detail li { margin-bottom: 5px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .box h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .box p {
+      color: #2b3038;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    input, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #cfc9be;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: var(--paper);
+    }
+    textarea { min-height: 104px; resize: vertical; }
+    .submit-btn {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #10495c; }
+    #status-text {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--brand);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .welcome-inner, .two-col { grid-template-columns: 1fr; }
+      .welcome-inner { padding: 52px 22px 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="logo" href="#"><span></span>Ali Emre Sönmez</a>
+      <nav>
+        <a href="#cozumler">Çözümler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#problem-birak">Problem Bırak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="welcome">
+    <div class="welcome-inner">
+      <div>
+        <div class="kicker">Sistem · Sanallaştırma · Ağ</div>
+        <h1>Sade, güvenilir ve sahada test edilmiş altyapı notları.</h1>
+        <p>
+          Ali Emre Sönmez — Sistem yönetimi, sanallaştırma, ağ erişimi ve kurumsal altyapı süreçlerinde çalışan IT çalışanı.
+        </p>
+        <div class="cta-row">
+          <a class="btn-main" href="#cozumler">Çözümleri Gör</a>
+          <a class="btn-ghost" href="#problem-birak">Problem Bırak</a>
+        </div>
+      </div>
+
+      <div class="welcome-card">
+        <div class="welcome-card-title">Çalışma Alanları</div>
+        <ul class="focus-list">
+          <li>VMware ESXi &amp; Sanallaştırma <span>Hypervisor</span></li>
+          <li>Windows Server &amp; GPO <span>Politika &amp; AD</span></li>
+          <li>JumpServer &amp; Uzak Erişim <span>RDP / SSH</span></li>
+          <li>İzleme &amp; Ağ Yapısı <span>Zabbix / DNS</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cozumler">
+    <div class="section-head">
+      <h2>Problemler ve Çözümler</h2>
+      <p>Başlığa tıklayarak ayrıntıları açabilirsin.</p>
+    </div>
+
+    <div class="note-row">
+      <div class="note-top">
+        <button class="note-title" onclick="toggleNote('n1')">ESXi üzerinde kayıp veya bozuk .vmdk descriptor dosyasını yeniden oluşturma</button>
+        <span class="note-cat">Sanallaştırma · ESXi</span>
+      </div>
+      <div class="note-detail" id="n1">
+        <p>
+          Datastore içinde <code>-flat.vmdk</code> dosyası durmasına rağmen descriptor (<code>.vmdk</code>) dosyası bozuk veya eksikse
+          sanal makine açılamaz. Flat diskin byte boyutundan sektör sayısı hesaplanıp descriptor dosyası yeniden oluşturulur.
+        </p>
+        <ol>
+          <li>SSH ile ilgili datastore klasörüne girip <code>-flat.vmdk</code> dosyasının byte boyutunu al.</li>
+          <li>Boyutu <code>512</code>'ye bölerek sektör sayısını bul ve descriptor içindeki <code>RW</code> satırını güncelle.</li>
+          <li>Sanal makineye diski bağlayıp açılışını doğrula.</li>
+        </ol>
+        <pre>ls -lh *-flat.vmdk
+vmkfstools -e &lt;disk_adi&gt;.vmdk</pre>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <div class="note-top">
+        <button class="note-title" onclick="toggleNote('n2')">JumpServer üzerinden hedef sunuculara RDP bağlantısında NLA ve erişim farkları</button>
+        <span class="note-cat">Uzak Erişim · RDP</span>
+      </div>
+      <div class="note-detail" id="n2">
+        <p>
+          Bir sunucuya NLA ile bağlanılırken diğer sunucuda oturum açılmaması veya NLA kapatıldığında dahi bağlantının düşmesi durumunda
+          port, yetki ve güvenlik politikası farkları ayrı ayrı kontrol edilmelidir.
+        </p>
+        <ol>
+          <li>Hedef sunucuda TCP <code>3389</code> dinleme durumunu, güvenlik duvarını ve kullanıcı yetkisini kontrol et.</li>
+          <li>Çalışan sunucu ile sorun yaşanan sunucunun RDP politikalarını ve loglarını karşılaştır.</li>
+          <li>JumpServer platform RDP güvenlik modunu ortama uygun ayara alıp bağlantı testi yap.</li>
+        </ol>
+        <pre>Test-NetConnection -ComputerName &lt;hedef_ip&gt; -Port 3389</pre>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <div class="note-top">
+        <button class="note-title" onclick="toggleNote('n3')">Aygıt Yöneticisini genel açmadan belirli aygıt GUID'lerine sürücü izni verme</button>
+        <span class="note-cat">Windows · GPO</span>
+      </div>
+      <div class="note-detail" id="n3">
+        <p>
+          Tüm kullanıcılara geniş yetki vermeden, yalnızca ilgili bilgisayar veya kullanıcı kapsamına hedeflenmiş ayrı bir GPO ile
+          belirli aygıt sınıfı/GUID değerlerine sürücü kurulum izni verilebilir.
+        </p>
+        <ol>
+          <li>İlgili donanımın sınıf GUID bilgisini al.</li>
+          <li>Hedef gruba bağlı ayrı bir GPO oluşturup sürücü kurulum ilkesini yapılandır.</li>
+          <li>İstemcide <code>gpupdate /force</code> ile politikayı yenile.</li>
+        </ol>
+        <pre>gpupdate /force</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hakkimda">
+    <div class="two-col">
+      <div class="box">
+        <h3>Hakkımda</h3>
+        <p>
+          Sistem yönetimi, sanallaştırma, ağ erişimi ve kurumsal altyapı operasyonlarında çalışan bir IT çalışanıyım.
+        </p>
+        <p>
+          Sunucu ve istemci yönetimi, sanallaştırma ortamları, izleme sistemleri ve karşılaşılan teknik arızaların çözümü
+          üzerine çalışıyorum.
+        </p>
+      </div>
+
+      <div class="box" id="problem-birak">
+        <h3>Problem Bırak</h3>
+        <form id="pForm" action="https://formspree.io/f/FORM_ID" method="POST" onsubmit="sendIssue(event)">
+          <div class="field">
+            <label for="name">İsim</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="email">E-posta (isteğe bağlı)</label>
+            <input id="email" name="email" type="email" />
+          </div>
+          <div class="field">
+            <label for="message">Problem</label>
+            <textarea id="message" name="message" required placeholder="Karşılaştığın problem ve detaylar..."></textarea>
+          </div>
+          <button class="submit-btn" type="submit">Gönder</button>
+          <div id="status-text"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>aliemresonmez.com</span>
+    <span>Ali Emre Sönmez</span>
+  </footer>
+
+  <script>
+    function toggleNote(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    async function sendIssue(e) {
+      const form = e.target;
+      const st = document.getElementById('status-text');
+
+      if (form.action.includes('FORM_ID')) {
+        e.preventDefault();
+        st.textContent = 'Gönderim için FORM_ID alanını Formspree kodunla güncelle.';
+        return;
+      }
+
+      e.preventDefault();
+      st.textContent = 'Gönderiliyor...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          st.textContent = 'Gönderildi.';
+        } else {
+          st.textContent = 'Gönderim başarısız oldu.';
+        }
+      } catch {
+        st.textContent = 'Bağlantı hatası.';
+      }
+    }
+  </script>
+</body>
+</html>
