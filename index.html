@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Emre Sönmez | IT Notları ve Problem Çözümleri</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .section-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .section-box p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    code {
+      background: #0b1120;
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9em;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ali Emre Sönmez</h1>
+      <p class="subtitle">IT kurulum notları, sistem yönetimi tecrübeleri ve karşılaşılan teknik sorunların çözümleri</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Sistem &amp; Sunucu</h2>
+        <p>Sunucu yapılandırma, sanallaştırma, izleme ve hizmet yönetimi notları.</p>
+      </div>
+      <div class="card">
+        <h2>Ağ &amp; Erişim</h2>
+        <p>DNS, uzak bağlantı, güvenlik duvarı ve ağ sorunlarına yönelik pratik çözümler.</p>
+      </div>
+      <div class="card">
+        <h2>İstemci &amp; Uygulamalar</h2>
+        <p>Kurulum adımları, istemci hataları ve sahada karşılaşılan sorunların giderilmesi.</p>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <h2>Son Notlar ve Problem Çözümleri</h2>
+      <p>Bu alan zamanla karşılaştığım gerçek IT sorunları, hata nedenleri ve adım adım çözüm rehberleriyle güncellenecek.</p>
+      <p>Yeni bir rehber veya hata çözümü eklemek için <code>index.html</code> dosyasını düzenleyebilir ya da yeni sayfa dosyaları ekleyebilirsin.</p>
+    </section>
+
+    <footer>
+      <span>aliemresonmez.com</span>
+      <span>IT Notları &amp; Bilgi Bankası</span>
+    </footer>
+  </div>
+</body>
+</html>
